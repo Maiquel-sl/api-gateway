@@ -56,7 +56,18 @@ spring:
                   args:
                     name: "bankServiceCB"
                     fallbackUri: "forward:/fallback/transactions"
-            
+
+            # 5. Wallet Service Route
+            - id: "wallet-service-route"
+              uri: "lb://WALLET-SERVICE"
+              predicates:
+                - "Path=/api/wallets/**"
+              filters:
+                - name: "CircuitBreaker"
+                  args:
+                    name: "bankServiceCB"
+                    fallbackUri: "forward:/fallback/wallets"
+
             # ==========================================
             # RUTAS PARA DESCARGAR LOS CONTRATOS OPENAPI
             # ==========================================
@@ -89,6 +100,13 @@ spring:
                 - Path=/docs/transaction-openapi.yml
               filters:
                 - SetPath=/transaction-openapi.yml
+            # 5. Wallet Service Route
+            - id: wallet-openapi-yaml
+              uri: lb://WALLET-SERVICE
+              predicates:
+                - Path=/docs/wallet-openapi.yml
+              filters:
+                - SetPath=/wallet-openapi.yml
 
 # ==========================================
 # CONFIGURACIÓN DE SWAGGER UI CENTRALIZADO
@@ -105,6 +123,8 @@ springdoc:
         url: /docs/credit-openapi.yml
       - name: Transaction Service
         url: /docs/transaction-openapi.yml
+      - name: Wallet Service
+        url: /docs/wallet-openapi.yml
 
 eureka:
   client:
