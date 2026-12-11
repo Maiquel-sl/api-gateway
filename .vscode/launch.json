@@ -9,7 +9,8 @@
             "type": "java",
             "name": "ApiGatewayApplication",
             "request": "launch",
-            "mainClass": "com.bank.gateway.ApiGatewayApplication"
+            "mainClass": "com.bank.gateway.ApiGatewayApplication",
+            "vmArgs": "-Xmx512m -Xms256m"
         },
         {
             "type": "chrome",
